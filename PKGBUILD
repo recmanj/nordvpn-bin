@@ -2,7 +2,7 @@
 
 pkgname=nordvpn-bin
 _pkgname=nordvpn
-pkgver=6.1.0
+pkgver=6.2.0
 pkgrel=1
 pkgdesc='NordVPN client and daemon for Linux (binary release)'
 arch=(x86_64 aarch64)
@@ -23,8 +23,8 @@ source_x86_64=("$_pool/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("$_pool/${_pkgname}_${pkgver}_arm64.deb")
 # The deb is not signed; these come from the signed repo metadata,
 # see .github/scripts/upstream.sh
-sha256sums_x86_64=('f8b5489babb2b67fb49dc8ed891b9e423078831dbb3ad276fae1e5c6254731fb')
-sha256sums_aarch64=('d3f8f8ddce79d4ca4560d006744c76bddf2e9ff1184057d46618937b94ad1cd6')
+sha256sums_x86_64=('5391fdf10fe5fcf4044e12379c9dcea7856585c952841caf69f17a6292bd1899')
+sha256sums_aarch64=('a4846b45923dda5163b82ffc34ba7291604d12e34db5e866d166a9791bcda25b')
 
 _license_note() {
 	install -Dm0644 /dev/stdin "$1/LICENSE.NordVPN" <<-'EOF'
@@ -71,19 +71,17 @@ package() {
 
 	chmod 0644 usr/share/bash-completion/completions/nordvpn
 
-	# Upstream's zsh file is meant to be sourced with $PROG set; turn it into
-	# an autoloadable completion function
+	# Upstream's zsh file registers the function when sourced; make it run the
+	# function instead, so that it can be autoloaded
 	local _zsh=usr/share/zsh/functions/Completion/Unix/_nordvpn_auto_complete
-	# shellcheck disable=SC2016
-	if [[ $(head -n1 "$_zsh") != '#compdef $PROG' ]] ||
-		[[ $(tail -n1 "$_zsh") != 'compdef _cli_zsh_autocomplete $PROG' ]]; then
-		echo 'Unexpected zsh completion template' >&2
+	if [[ $(head -n1 "$_zsh") != '#compdef nordvpn' ]] ||
+		[[ $(tail -n1 "$_zsh") != 'compdef _cli_zsh_autocomplete nordvpn' ]]; then
+		echo 'Unexpected zsh completion file' >&2
 		return 1
 	fi
 	install -dm0755 usr/share/zsh/site-functions
 	# shellcheck disable=SC2016
-	sed -e '1s/.*/#compdef nordvpn/' \
-		-e '$s/.*/_cli_zsh_autocomplete "$@"/' \
+	sed '$s/.*/_cli_zsh_autocomplete "$@"/' \
 		"$_zsh" > usr/share/zsh/site-functions/_nordvpn
 	chmod 0644 usr/share/zsh/site-functions/_nordvpn
 	rm -r usr/share/zsh/functions
