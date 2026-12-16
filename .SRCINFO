@@ -1,6 +1,6 @@
 pkgbase = nordvpn-bin
 	pkgdesc = NordVPN client and daemon for Linux (binary release)
-	pkgver = 6.2.0
+	pkgver = 6.2.1
 	pkgrel = 1
 	url = https://nordvpn.com/download/linux/
 	install = nordvpn-bin.install
@@ -22,13 +22,13 @@ pkgbase = nordvpn-bin
 	depends = zlib
 	optdepends = iptables: legacy firewall backend
 	optdepends = nordvpn-gui-bin: graphical interface
-	provides = nordvpn=6.2.0
+	provides = nordvpn=6.2.1
 	conflicts = nordvpn
 	options = !strip
 	options = !debug
-	source_x86_64 = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.0_amd64.deb
-	sha256sums_x86_64 = 5391fdf10fe5fcf4044e12379c9dcea7856585c952841caf69f17a6292bd1899
-	source_aarch64 = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.0_arm64.deb
-	sha256sums_aarch64 = a4846b45923dda5163b82ffc34ba7291604d12e34db5e866d166a9791bcda25b
+	source_x86_64 = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.1_amd64.deb
+	sha256sums_x86_64 = 9d9068f3c83d839597b724b6b93359f0ae06e75df600f1cd601c2fe028cb173e
+	source_aarch64 = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.1_arm64.deb
+	sha256sums_aarch64 = 901ae348cc4260701838d445f872647efa6289a6521605e9075a0f78f8e1f5a4
 
 pkgname = nordvpn-bin
