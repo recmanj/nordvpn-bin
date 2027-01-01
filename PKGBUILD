@@ -2,7 +2,7 @@
 
 pkgname=nordvpn-bin
 _pkgname=nordvpn
-pkgver=6.2.0
+pkgver=6.2.1
 pkgrel=1
 pkgdesc='NordVPN client and daemon for Linux (binary release)'
 arch=(x86_64 aarch64)
@@ -23,8 +23,8 @@ source_x86_64=("$_pool/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("$_pool/${_pkgname}_${pkgver}_arm64.deb")
 # The deb is not signed; these come from the signed repo metadata,
 # see .github/scripts/upstream.sh
-sha256sums_x86_64=('5391fdf10fe5fcf4044e12379c9dcea7856585c952841caf69f17a6292bd1899')
-sha256sums_aarch64=('a4846b45923dda5163b82ffc34ba7291604d12e34db5e866d166a9791bcda25b')
+sha256sums_x86_64=('9d9068f3c83d839597b724b6b93359f0ae06e75df600f1cd601c2fe028cb173e')
+sha256sums_aarch64=('901ae348cc4260701838d445f872647efa6289a6521605e9075a0f78f8e1f5a4')
 
 _license_note() {
 	install -Dm0644 /dev/stdin "$1/LICENSE.NordVPN" <<-'EOF'
